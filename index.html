@@ -1,112 +1,363 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portafolio | Terminal Style</title>
+    <meta name="description" content="Portafolio web de Diego Armando Diaz — Desarrollador de Software.">
+    <title>Diego Armando Diaz | Portafolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
 </head>
-<body>
 
-    <header class="navbar">
-        <a href="#home">HOME</a>
-        <a href="#about">ACERCA DE</a>
-        <a href="#skills">HABILIDADES</a>
-        <a href="#projects">PROYECTOS</a>
-        <a href="#contact">CONTACTO</a>
+<body>
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <header class="navbar" id="top">
+        <div class="nav-inner">
+            <a href="#home" class="brand">
+                <span class="brand-prompt">~/</span>diego-diaz<span class="brand-cursor">_</span>
+            </a>
+
+            <nav class="nav-links" id="nav-links" aria-label="Navegación principal">
+                <a href="#home" class="nav-link active" data-i18n="nav.home">Inicio</a>
+                <a href="#about" class="nav-link" data-i18n="nav.about">Acerca de</a>
+                <a href="#skills" class="nav-link" data-i18n="nav.skills">Habilidades</a>
+                <a href="#projects" class="nav-link" data-i18n="nav.projects">Proyectos</a>
+                <a href="#contact" class="nav-link" data-i18n="nav.contact">Contacto</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Cambiar idioma">
+                    <span class="lang-active">ES</span> / <span>EN</span>
+                </button>
+                <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
     </header>
 
     <main class="container">
-        
-        <section id="home" class="terminal-window">
-            <div class="terminal-content">
-                <p class="prompt-output">
-                    Iniciando Sistema... Conexión Establecida.
-                </p>
-                <div class="prompt-line">
-                    <span class="prompt-prefix">user@portafolio:~$</span> 
-                    <span id="typing-text"></span>
-                    <span class="cursor">_</span>
+        <!-- HERO SECTION -->
+        <section id="home" class="hero">
+            <div class="hero-grid">
+                <div class="hero-intro reveal">
+                    <div class="status-badge">
+                        <span class="status-dot"></span>
+                        <span data-i18n="hero.status">Disponible para nuevos proyectos</span>
+                    </div>
+
+                    <p class="hero-kicker mono">&gt; whoami</p>
+                    <h1 class="hero-title">
+                        Diego Armando <span class="accent">Diaz</span>
+                    </h1>
+                    <p class="hero-subtitle" data-i18n="hero.subtitle">
+                        Desarrollador de Software enfocado en construir aplicaciones web claras, funcionales y escalables — desde interfaces modernas hasta lógica back-end y bases de datos.
+                    </p>
+
+                    <div class="hero-cta">
+                        <a href="#projects" class="btn btn-primary" data-i18n="hero.ctaProjects">Ver proyectos</a>
+                        <a href="#contact" class="btn btn-ghost" data-i18n="hero.ctaContact">Contáctame</a>
+                    </div>
+                </div>
+
+                <div class="hero-profile reveal">
+                    <div class="avatar-frame">
+                        <img src="assets/WhatsApp Image 2025-07-16 at 9.20.02 AM (1).jpg" alt="Foto de perfil de Diego Armando Diaz">
+                    </div>
+                </div>
+            </div>
+
+            <!-- INTERACTIVE TERMINAL -->
+            <div class="terminal-window hero-terminal reveal">
+                <div class="terminal-bar">
+                    <div class="terminal-dots" aria-hidden="true">
+                        <span class="dot dot-red"></span>
+                        <span class="dot dot-yellow"></span>
+                        <span class="dot dot-green"></span>
+                    </div>
+                    <span class="terminal-title mono">bash — user@portafolio:~</span>
+                    <span class="terminal-hint mono" data-i18n="terminal.hint">Terminal interactiva</span>
+                </div>
+
+                <div class="terminal-body mono">
+                    <div class="terminal-line">
+                        <span class="prompt-prefix">user@portafolio:~$</span>
+                        <span id="typing-text"></span><span class="cursor" aria-hidden="true">_</span>
+                    </div>
+
+                    <div id="terminal-output" class="terminal-output" aria-live="polite"></div>
+
+                    <form id="terminal-form" class="terminal-input-row" autocomplete="off">
+                        <label for="terminal-input" class="prompt-prefix">user@portafolio:~$</label>
+                        <input
+                            type="text"
+                            id="terminal-input"
+                            class="terminal-input mono"
+                            placeholder="help"
+                            aria-label="Comando de terminal"
+                        >
+                    </form>
+
+                    <div class="terminal-chips" aria-label="Comandos rápidos">
+                        <span class="chips-label" data-i18n="terminal.try">Prueba:</span>
+                        <button type="button" class="chip" data-cmd="help">help</button>
+                        <button type="button" class="chip" data-cmd="whoami">whoami</button>
+                        <button type="button" class="chip" data-cmd="skills">skills</button>
+                        <button type="button" class="chip" data-cmd="projects">projects</button>
+                        <button type="button" class="chip" data-cmd="contact">contact</button>
+                        <button type="button" class="chip" data-cmd="clear">clear</button>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section id="about" class="terminal-window">
-            <h2 class="section-title">Acerca de Mí</h2>
-            <div class="terminal-content">
-                <p class="prompt-output">(user@portafolio:~$ cat profile.txt)</p>
-                <img src="assets/WhatsApp Image 2025-07-16 at 9.20.02 AM (1).jpg" alt= "foto de perfil">
-                <p>Hola, soy Diego Armando Diaz, Gran entusiasta del aprendizaje continuo y la resolución de problemas. Me motiva construir, mejorar y aportar valor en cada proyecto. Disfruto enfrentar nuevos desafíos, 
-                    trabajar en equipo y encontrar formas creativas de transformar ideas en soluciones reales.</p>
-                </div>
-        </section>
+        <!-- ABOUT SECTION -->
+        <section id="about" class="section reveal">
+            <div class="section-header">
+                <span class="section-cmd mono">$ cat profile.txt</span>
+                <h2 class="section-title" data-i18n="about.title">Acerca de Mí</h2>
+            </div>
 
-        <section id="skills" class="terminal-window">
-            <h2 class="section-title">Habilidades</h2>
-            <div class="terminal-content">
-                <p class="prompt-output">(user@portafolio:~$ ls -l /tech/)</p>
-                <h2>FRONTEND</h2>
-                <div class="each">
-                    <img src="assets/js_5968292.png" alt="">
-                    <p>Javascrpit  Creo interactividad y dinamismo en las páginas web para que los usuarios tengan una experiencia más fluida.</p>
+            <div class="terminal-window">
+                <div class="terminal-bar">
+                    <div class="terminal-dots" aria-hidden="true">
+                        <span class="dot dot-red"></span>
+                        <span class="dot dot-yellow"></span>
+                        <span class="dot dot-green"></span>
+                    </div>
+                    <span class="terminal-title mono">profile.txt</span>
                 </div>
-                 <div class="each">
-                    <img src="assets/html-5_732212.png" alt="">
-                    <p>HTML5 Estructuro el contenido de los sitios web de manera clara y semántica.</p>
-                </div>
-                <div class="each">
-                    <img src="assets/css-3_732190.png" alt="">
-                    <p>CSS Diseño estilos visuales atractivos y adaptables para interfaces modernas y responsivas.</p>
-                </div>
-                <h2>BACKEND</h2>
-                 <div class="each">
-                    <img src="assets/java_226777.png" alt="">
-                    <p>Java Programo la lógica y funcionalidades de mis aplicaciones de manera eficiente y escalable.</p>
-                </div>
-                <div class="each">
-                    <img src="assets/images.png" alt="">
-                    <p>Springboot Construyo aplicaciones web robustas, gestionando servicios y conectando el back-end con bases de datos.</p>
-                </div>
-                <h2>BASES DE DATOS</h2>
-               <div class="each">
-                    <img src="assets/mysql_919836.png" alt="">
-                    <p>Mysql Organizo y gestiono datos para que la información sea accesible y segura.</p>
-                </div>
-                <div class="each">
-                    <img src="assets/github_733609.png" alt="">
-                    <p>GITHUB Mantengo el control de versiones y colaboro de manera eficiente en mis proyectos.</p>
+
+                <div class="about-grid">
+                    <div class="about-copy">
+                        <p class="lead" data-i18n="about.p1">
+                            Hola, soy <strong>Diego Armando Diaz</strong>, un apasionado por el aprendizaje continuo y la resolución de problemas a través del código.
+                        </p>
+                        <p data-i18n="about.p2">
+                            Me motiva construir, mejorar y aportar valor real en cada proyecto. Disfruto enfrentar nuevos desafíos técnicos, colaborar en equipo y transformar ideas en soluciones web sólidas y fáciles de usar.
+                        </p>
+                    </div>
+
+                    <div class="about-highlights">
+                        <div class="highlight-card">
+                            <span class="highlight-tag mono">01 // FRONTEND</span>
+                            <p data-i18n="about.h1">Interfaces semánticas, responsivas e interactivas con HTML5, CSS3 y JavaScript.</p>
+                        </div>
+                        <div class="highlight-card">
+                            <span class="highlight-tag mono">02 // BACKEND</span>
+                            <p data-i18n="about.h2">Lógica de negocio robusta y servicios escalables con Java, Spring Boot y MySQL.</p>
+                        </div>
+                        <div class="highlight-card">
+                            <span class="highlight-tag mono">03 // WORKFLOW</span>
+                            <p data-i18n="about.h3">Control de versiones con Git y GitHub para trabajar de forma ordenada y colaborativa.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section id="projects" class="terminal-window">
-            <h2 class="section-title">Proyectos</h2>
-            <div class="terminal-content">
-                <p class="prompt-output">(user@portafolio:~$ cat projects-list.md)</p>
-                <h3>Sistema api Colombia</h3>
-                <p class="t">un sistema web que consume la API de Colombia para consultar información sobre países, presidentes
-                     y otros datos relevantes, utilizando HTML, CSS y JavaScript para ofrecer una interfaz interactiva y fácil de usar."</p>
-                     <a href="https://diegodiaz0827.github.io/Sistema-api-colombia/Sistema/" class="btn">Probar</a>
-                     <h3>Sistema de operaciones Bancarias</h3> 
-                <p> Este proyecto es una simulación de un sistema bancario en entorno web. Permite a los usuarios registrarse, 
-                    iniciar sesión, realizar transacciones financieras y consultar extractos mensuales.</p>
-                <a href="https://sistema-de-operaciones-bancarias.vercel.app/" class="btn">Probar</a>
+        <!-- SKILLS SECTION -->
+        <section id="skills" class="section reveal">
+            <div class="section-header">
+                <span class="section-cmd mono">$ ls -la /tech/</span>
+                <h2 class="section-title" data-i18n="skills.title">Habilidades</h2>
+            </div>
+
+            <div class="filter-bar" role="tablist" aria-label="Filtrar habilidades">
+                <button type="button" class="filter-btn active" data-filter="all" data-i18n="skills.all">Todas</button>
+                <button type="button" class="filter-btn" data-filter="frontend">Frontend</button>
+                <button type="button" class="filter-btn" data-filter="backend">Backend</button>
+                <button type="button" class="filter-btn" data-filter="data" data-i18n="skills.data">Datos &amp; Tools</button>
+            </div>
+
+            <div class="skills-grid">
+                <article class="skill-card" data-category="frontend">
+                    <div class="skill-head">
+                        <img src="assets/js_5968292.png" alt="Logo de JavaScript">
+                        <div>
+                            <h3>JavaScript</h3>
+                            <span class="skill-cat mono">Frontend</span>
+                        </div>
+                    </div>
+                    <p data-i18n="skills.js">Creo interactividad y dinamismo en las páginas web para ofrecer una experiencia fluida.</p>
+                </article>
+
+                <article class="skill-card" data-category="frontend">
+                    <div class="skill-head">
+                        <img src="assets/html-5_732212.png" alt="Logo de HTML5">
+                        <div>
+                            <h3>HTML5</h3>
+                            <span class="skill-cat mono">Frontend</span>
+                        </div>
+                    </div>
+                    <p data-i18n="skills.html">Estructuro el contenido de los sitios web de manera clara, accesible y semántica.</p>
+                </article>
+
+                <article class="skill-card" data-category="frontend">
+                    <div class="skill-head">
+                        <img src="assets/css-3_732190.png" alt="Logo de CSS3">
+                        <div>
+                            <h3>CSS3</h3>
+                            <span class="skill-cat mono">Frontend</span>
+                        </div>
+                    </div>
+                    <p data-i18n="skills.css">Diseño estilos visuales atractivos y adaptables para interfaces modernas y responsivas.</p>
+                </article>
+
+                <article class="skill-card" data-category="backend">
+                    <div class="skill-head">
+                        <img src="assets/java_226777.png" alt="Logo de Java">
+                        <div>
+                            <h3>Java</h3>
+                            <span class="skill-cat mono">Backend</span>
+                        </div>
+                    </div>
+                    <p data-i18n="skills.java">Programo la lógica y funcionalidades de mis aplicaciones de manera eficiente y escalable.</p>
+                </article>
+
+                <article class="skill-card" data-category="backend">
+                    <div class="skill-head">
+                        <img src="assets/images.png" alt="Logo de Spring Boot">
+                        <div>
+                            <h3>Spring Boot</h3>
+                            <span class="skill-cat mono">Backend</span>
+                        </div>
+                    </div>
+                    <p data-i18n="skills.spring">Construyo aplicaciones web robustas, gestionando servicios y conectando el back-end con bases de datos.</p>
+                </article>
+
+                <article class="skill-card" data-category="data">
+                    <div class="skill-head">
+                        <img src="assets/mysql_919836.png" alt="Logo de MySQL">
+                        <div>
+                            <h3>MySQL</h3>
+                            <span class="skill-cat mono">Database</span>
+                        </div>
+                    </div>
+                    <p data-i18n="skills.mysql">Organizo y gestiono datos relacionales para que la información sea accesible y segura.</p>
+                </article>
+
+                <article class="skill-card" data-category="data">
+                    <div class="skill-head">
+                        <img src="assets/github_733609.png" alt="Logo de GitHub">
+                        <div>
+                            <h3>GitHub</h3>
+                            <span class="skill-cat mono">Version Control</span>
+                        </div>
+                    </div>
+                    <p data-i18n="skills.github">Mantengo el control de versiones y colaboro de manera ordenada en mis proyectos.</p>
+                </article>
             </div>
         </section>
 
-        <section id="contact" class="terminal-window">
-            <h2 class="section-title">Contacto</h2>
-            <div class="terminal-content">tucorreo@ejemplo.com
-                <p class="prompt-output">(user@portafolio:~$ send-mail)</p>
-                <p>Email: <a href="mailto:dieguito2456@gmail.com?subject=Oportunidad%20para%20Programador%20de%20Software%20-%20Diego%20Diaz&body=Hola,%20vi%20tu%20hoja%20de%20vida%20y%20me%20gustar%C3%ADa%20saber%20algo%20m%C3%A1s%20sobre%20tu%20experiencia%20y%20disponibilidad%20para%20vacantes%
-                    20como%20Programador%20de%20Software.%20%C2%BFPodemos%20agendar%20una%20breve%20llamada?">dieguitonet2456@gmail.com</a></p>
-                <p>GitHub: <a href="https://github.com/DiegoDiaz0827">/dev/github/</a></p>
+        <!-- PROJECTS SECTION -->
+        <section id="projects" class="section reveal">
+            <div class="section-header">
+                <span class="section-cmd mono">$ cat projects-list.md</span>
+                <h2 class="section-title" data-i18n="projects.title">Proyectos</h2>
+            </div>
+
+            <div class="projects-grid">
+                <article class="project-card">
+                    <div class="project-top">
+                        <span class="project-index mono">01</span>
+                        <span class="project-status mono" data-i18n="projects.live">En línea</span>
+                    </div>
+                    <h3>Sistema API Colombia</h3>
+                    <p data-i18n="projects.colombiaDesc">
+                        Sistema web que consume la API de Colombia para consultar información sobre regiones, presidentes y otros datos relevantes mediante una interfaz interactiva y fácil de usar.
+                    </p>
+                    <ul class="tag-list mono">
+                        <li>HTML5</li>
+                        <li>CSS3</li>
+                        <li>JavaScript</li>
+                        <li>REST API</li>
+                    </ul>
+                    <div class="project-actions">
+                        <a href="https://diegodiaz0827.github.io/Sistema-api-colombia/Sistema/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="projects.demo">
+                            Probar proyecto ↗
+                        </a>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-top">
+                        <span class="project-index mono">02</span>
+                        <span class="project-status mono" data-i18n="projects.live">En línea</span>
+                    </div>
+                    <h3>Sistema de Operaciones Bancarias</h3>
+                    <p data-i18n="projects.bankDesc">
+                        Simulación de un sistema bancario en entorno web. Permite a los usuarios registrarse, iniciar sesión, realizar transacciones financieras y consultar extractos mensuales.
+                    </p>
+                    <ul class="tag-list mono">
+                        <li>Web App</li>
+                        <li>Autenticación</li>
+                        <li>Transacciones</li>
+                    </ul>
+                    <div class="project-actions">
+                        <a href="https://sistema-de-operaciones-bancarias.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="projects.demo">
+                            Probar proyecto ↗
+                        </a>
+                    </div>
+                </article>
             </div>
         </section>
 
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="section reveal">
+            <div class="section-header">
+                <span class="section-cmd mono">$ ./send-mail.sh</span>
+                <h2 class="section-title" data-i18n="contact.title">Contacto</h2>
+            </div>
+
+            <div class="terminal-window contact-card">
+                <div class="contact-copy">
+                    <h3 data-i18n="contact.heading">¿Tienes una oportunidad o proyecto en mente?</h3>
+                    <p data-i18n="contact.desc">
+                        Estoy abierto a conversar sobre vacantes de desarrollo, colaboraciones o nuevos retos técnicos.
+                    </p>
+                </div>
+
+                <div class="contact-links">
+                    <div class="contact-item">
+                        <span class="contact-label mono">EMAIL</span>
+                        <div class="contact-value-row">
+                            <a href="mailto:dieguito2456@gmail.com?subject=Oportunidad%20para%20Programador%20de%20Software%20-%20Diego%20Diaz&body=Hola,%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20contigo." class="contact-link">
+                                dieguito2456@gmail.com
+                            </a>
+                            <button type="button" class="copy-btn mono" id="copy-email-btn" data-email="dieguito2456@gmail.com" data-i18n="contact.copy">
+                                Copiar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <span class="contact-label mono">GITHUB</span>
+                        <div class="contact-value-row">
+                            <a href="https://github.com/DiegoDiaz0827" target="_blank" rel="noopener noreferrer" class="contact-link">
+                                github.com/DiegoDiaz0827 ↗
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
+
+    <footer class="footer">
+        <div class="footer-inner mono">
+            <span>user@portafolio:~$ exit 0</span>
+            <span data-i18n="footer.copy">© 2026 Diego Armando Diaz</span>
+        </div>
+    </footer>
 
     <script src="script.js"></script>
 </body>
+
 </html>
